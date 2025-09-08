@@ -1,0 +1,79 @@
+import os
+from googleapiclient.discovery import build
+from google.oauth2.credentials import Credentials
+from google.auth.transport.requests import Request
+from google_auth_oauthlib.flow import InstalledAppFlow
+import googlemaps
+
+
+# Gmail API scopes
+SCOPES = [
+    'https://www.googleapis.com/auth/gmail.compose',
+    'https://www.googleapis.com/auth/gmail.send',
+    'https://www.googleapis.com/auth/calendar.events',
+]
+
+def get_gmail_service():
+    """Set up and return Gmail API service with proper authentication"""
+    creds = None
+    
+    # The file token.json stores the user's access and refresh tokens
+    if os.path.exists('token.json'):
+        creds = Credentials.from_authorized_user_file('token.json', SCOPES)
+    
+    # If there are no (valid) credentials available, let the user log in
+    if not creds or not creds.valid:
+        if creds and creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+            # Save the refreshed token
+            with open('token.json', 'w') as token:
+                token.write(creds.to_json())
+        else:
+            if not os.path.exists('credentials.json'):
+                raise Exception("credentials.json not found! Please run oauth_setup.py first.")
+            
+            flow = InstalledAppFlow.from_client_secrets_file('credentials.json', SCOPES)
+            creds = flow.run_local_server(port=0)
+        
+        # Save the credentials for the next run
+        with open('token.json', 'w') as token:
+            token.write(creds.to_json())
+    
+    return build('gmail', 'v1', credentials=creds)
+
+
+def get_places_client():
+    """Get Google Places API client"""
+    api_key = os.getenv("GOOGLE_MAPS_API_KEY")
+    if not api_key:
+        raise Exception("GOOGLE_MAPS_API_KEY not found in environment variables")
+    return googlemaps.Client(key=api_key)
+
+
+def get_calendar_service():
+    """Set up and return Google Calendar API service with proper authentication"""
+    creds = None
+    
+    # The file token.json stores the user's access and refresh tokens
+    if os.path.exists('token.json'):
+        creds = Credentials.from_authorized_user_file('token.json', SCOPES)
+    
+    # If there are no (valid) credentials available, let the user log in
+    if not creds or not creds.valid:
+        if creds and creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+            # Save the refreshed token
+            with open('token.json', 'w') as token:
+                token.write(creds.to_json())
+        else:
+            if not os.path.exists('credentials.json'):
+                raise Exception("credentials.json not found! Please run oauth_setup.py first.")
+            
+            flow = InstalledAppFlow.from_client_secrets_file('credentials.json', SCOPES)
+            creds = flow.run_local_server(port=0)
+        
+        # Save the credentials for the next run
+        with open('token.json', 'w') as token:
+            token.write(creds.to_json())
+    
+    return build('calendar', 'v3', credentials=creds)

@@ -1,0 +1,10 @@
+mcp
+modelcontextprotocol
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+googlemaps
+python-dotenv
+dateparser
+requests
+FastMCP 
