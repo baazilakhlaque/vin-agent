@@ -1,3 +1,5 @@
+[![MseeP.ai Security Assessment Badge](https://mseep.net/pr/baazilakhlaque-vin-agent-badge.png)](https://mseep.ai/app/baazilakhlaque-vin-agent)
+
 # VIN: Virtual Itinerary Navigator
 
 A production-ready Model Context Protocol (MCP) server that transforms natural language into actionable calendar events, email notifications, and restaurant recommendations through seamless Google API integrations.
